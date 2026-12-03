@@ -1,14 +1,32 @@
 # azure-waste-radar
 
-Azure counterpart of `aws-waste-radar`. It scans one or more subscriptions for
-**storage** and **compute** cost-waste findings, and produces an **itemized storage
-spend report**: where storage money goes across AKS PVCs, blob containers, file
-shares and everything else, broken down by environment, storage account, Kubernetes
-namespace and workload (Deployment / StatefulSet).
+[![tests](https://github.com/gomorsmi/azure-waste-radar/actions/workflows/tests.yml/badge.svg)](https://github.com/gomorsmi/azure-waste-radar/actions/workflows/tests.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+**Find where your Azure storage money goes, down to the Kubernetes workload, and what you can cut.**
+
+One command scans your subscriptions and itemizes every billable storage item (AKS PVCs,
+blob containers, file shares, disks, snapshots), broken down by environment, storage
+account, namespace and Deployment / StatefulSet. It also flags the waste:
+
+- **Unattached disks** and **released PVs** still billing after their workload is gone
+- **Orphaned or old snapshots**, and full snapshots that should be incremental
+- **Over-provisioned and unmounted PVCs**
+- **Premium SSD disks** that fit Premium SSD v2 or Standard SSD
+- **Storage accounts with no lifecycle policy**, hot-tier data that never moves, and hidden bytes in versions and soft-deleted blobs
+- **VMs and AKS node pools** that could move to Spot or Arm (Cobalt / Ampere), are low-CPU or previous-generation, or sit idle on a daily schedule
+
+![Storage spend report](docs/report.png)
+<sub>The HTML report (`storage_report.html`), shown on the sample data from the test suite.</sub>
+
+> **Read-only.** azure-waste-radar never creates, changes or deletes anything. The core scans need
+> **Reader**, plus **Cost Management Reader** for cost data. See [Permissions](#permissions).
 
 Detection uses ARM, Azure Monitor (free platform metrics), Cost Management and,
 optionally, `kubectl`. Tags are used **only to scope remediation**. Untagged resources
-are flagged `NEEDS_CLASSIFICATION` instead of being excluded. The tool is read-only.
+are flagged `NEEDS_CLASSIFICATION` instead of being excluded. It is the Azure
+counterpart of `aws-waste-radar`.
 
 ## Install
 
