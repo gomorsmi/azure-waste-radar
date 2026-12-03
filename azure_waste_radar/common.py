@@ -18,6 +18,18 @@ from typing import Any, Iterable, Iterator
 from urllib.parse import quote
 
 ARM = "https://management.azure.com"
+
+_FRAC_RE = re.compile(r"\.(\d+)")
+
+
+def parse_iso(ts: str) -> dt.datetime:
+    """Parse an Azure ISO-8601 timestamp on any supported Python.
+
+    Azure emits 'Z' suffixes and up to 7 fractional digits, which
+    `datetime.fromisoformat` only accepts from Python 3.11.
+    """
+    ts = _FRAC_RE.sub(lambda m: "." + m.group(1)[:6].ljust(6, "0"), ts.replace("Z", "+00:00"), count=1)
+    return dt.datetime.fromisoformat(ts)
 ARM_SCOPE = "https://management.azure.com/.default"
 STORAGE_SCOPE = "https://storage.azure.com/.default"
 
@@ -251,7 +263,7 @@ def metric_series(client: AzureClient, resource_id: str, metrics: list[str], day
         for ts in m.get("timeseries", []):
             for d in ts.get("data", []):
                 if d.get(key) is not None:
-                    pts.append((dt.datetime.fromisoformat(d["timeStamp"].replace("Z", "+00:00")),
+                    pts.append((parse_iso(d["timeStamp"]),
                                 float(d[key])))
         out[name] = pts
     return out

@@ -12,7 +12,7 @@ import datetime as dt
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
-from .common import (API, STORAGE_SCOPE, AzureClient, AzureError, NotFound, metric_series,
+from .common import (API, STORAGE_SCOPE, AzureClient, AzureError, NotFound, metric_series, parse_iso,
                      norm_id, parse_resource_id, resource_group_tags)
 
 BLOB_KINDS = {"storagev2", "blobstorage", "blockblobstorage", "storage"}
@@ -228,4 +228,4 @@ def disk_age_days(d: dict) -> int | None:
     t = (d.get("properties") or {}).get("timeCreated")
     if not t:
         return None
-    return (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(t.replace("Z", "+00:00"))).days
+    return (dt.datetime.now(dt.timezone.utc) - parse_iso(t)).days

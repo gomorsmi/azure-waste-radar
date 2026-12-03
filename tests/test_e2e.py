@@ -158,3 +158,15 @@ def test_parse_resource_id():
                           "blobServices/default/containers/c")
     assert p == {"subscription": "s", "resource_group": "RG", "name": "c",
                  "type": "microsoft.storage/storageaccounts/blobservices/containers"}
+
+
+@pytest.mark.parametrize("ts", [
+    "2026-08-05T23:30:10.0000000+00:00",  # Azure: 7 fractional digits
+    "2026-08-05T23:30:10.1234567Z",
+    "2026-08-05T23:30:10.5Z",
+    "2026-08-05T23:30:10Z",
+])
+def test_parse_iso_handles_azure_timestamps(ts):
+    from azure_waste_radar.common import parse_iso
+    d = parse_iso(ts)
+    assert (d.year, d.second, d.utcoffset().total_seconds()) == (2026, 10, 0)

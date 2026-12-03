@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from .common import (AzureError, classify_scope, metric_series, norm_id, parse_resource_id, peak,
+from .common import (AzureError, classify_scope, metric_series, norm_id, parse_iso, parse_resource_id, peak,
                      tag_get, write_outputs)
 from .inventory import SubscriptionInventory, cluster_for_rg
 from .k8s import PvcInfo, backing_key_disk
@@ -73,7 +73,7 @@ def scan_storage(client, invs: list[SubscriptionInventory], pvc_index: dict[str,
             for s in inv.snapshots:
                 total += 1
                 p = s.get("properties") or {}
-                created = dt.datetime.fromisoformat(p["timeCreated"].replace("Z", "+00:00")) \
+                created = parse_iso(p["timeCreated"]) \
                     if p.get("timeCreated") else now
                 age = (now - created).days
                 src = (p.get("creationData") or {}).get("sourceResourceId", "")

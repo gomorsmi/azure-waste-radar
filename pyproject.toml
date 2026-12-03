@@ -7,7 +7,7 @@ name = "azure-waste-radar"
 version = "0.1.0"
 description = "Scan Azure subscriptions for storage and compute cost-waste findings and an itemized storage spend report (AKS PVCs, blob containers, file shares) by environment, namespace and workload."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Mor Michaeli" }]
 keywords = ["azure", "finops", "cost-optimization", "aks", "kubernetes", "pvc", "blob", "managed-disks"]
