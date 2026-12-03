@@ -12,9 +12,16 @@ are flagged `NEEDS_CLASSIFICATION` instead of being excluded. The tool is read-o
 
 ## Install
 
+Requires Python 3.10+. Install straight from GitHub:
+
 ```bash
-pip install ./azure_waste_radar          # or: uv tool install ./azure_waste_radar
+pip install git+https://github.com/gomorsmi/azure-waste-radar.git
+# or, as an isolated CLI tool:
+uv tool install git+https://github.com/gomorsmi/azure-waste-radar.git
+pipx install git+https://github.com/gomorsmi/azure-waste-radar.git
 ```
+
+This installs the `azure-waste-radar` command.
 
 Authentication uses `DefaultAzureCredential`: `az login`, a service principal in
 `AZURE_CLIENT_ID` / `AZURE_TENANT_ID` / `AZURE_CLIENT_SECRET`, a managed identity, or
@@ -129,6 +136,18 @@ All roles are read-only and scoped to each subscription:
 
 If the identity lacks Cost Management access, the report still lists every item with
 its size, and `cost` is 0. The run also records which subscriptions had no cost data.
+
+## Development
+
+```bash
+git clone https://github.com/gomorsmi/azure-waste-radar.git
+cd azure-waste-radar
+pip install -e ".[test]"
+pytest
+```
+
+The tests run against a fake Azure API and a fake `kubectl`, so they need no
+credentials. CI runs them on Python 3.10–3.14 for every push and pull request.
 
 ## License
 
