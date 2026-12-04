@@ -1,8 +1,9 @@
 # azure-waste-radar
 
 [![tests](https://github.com/gomorsmi/azure-waste-radar/actions/workflows/tests.yml/badge.svg)](https://github.com/gomorsmi/azure-waste-radar/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/azure-waste-radar)](https://pypi.org/project/azure-waste-radar/)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/gomorsmi/azure-waste-radar/blob/main/LICENSE)
 
 **Find where your Azure storage money goes, down to the Kubernetes workload, and what you can cut.**
 
@@ -17,11 +18,11 @@ account, namespace and Deployment / StatefulSet. It also flags the waste:
 - **Storage accounts with no lifecycle policy**, hot-tier data that never moves, and hidden bytes in versions and soft-deleted blobs
 - **VMs and AKS node pools** that could move to Spot or Arm (Cobalt / Ampere), are low-CPU or previous-generation, or sit idle on a daily schedule
 
-![Storage spend report](docs/report.png)
+![Storage spend report](https://raw.githubusercontent.com/gomorsmi/azure-waste-radar/main/docs/report.png)
 <sub>The HTML report (`storage_report.html`), shown on the sample data from the test suite.</sub>
 
 > **Read-only.** azure-waste-radar never creates, changes or deletes anything. The core scans need
-> **Reader**, plus **Cost Management Reader** for cost data. See [Permissions](#permissions).
+> **Reader**, plus **Cost Management Reader** for cost data. See [Permissions](#permissions) below.
 
 Detection uses ARM, Azure Monitor (free platform metrics), Cost Management and,
 optionally, `kubectl`. Tags are used **only to scope remediation**. Untagged resources
@@ -30,14 +31,16 @@ counterpart of `aws-waste-radar`.
 
 ## Install
 
-Requires Python 3.10+. Install straight from GitHub:
+Requires Python 3.10+.
 
 ```bash
-pip install git+https://github.com/gomorsmi/azure-waste-radar.git
+pip install azure-waste-radar
 # or, as an isolated CLI tool:
-uv tool install git+https://github.com/gomorsmi/azure-waste-radar.git
-pipx install git+https://github.com/gomorsmi/azure-waste-radar.git
+pipx install azure-waste-radar
+uv tool install azure-waste-radar
 ```
+
+To run the latest unreleased code: `pip install git+https://github.com/gomorsmi/azure-waste-radar.git`
 
 This installs the `azure-waste-radar` command.
 
